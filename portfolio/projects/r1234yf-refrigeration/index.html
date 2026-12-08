@@ -166,6 +166,9 @@
     .bar.neg { background: var(--accent-2); }
     .bar-val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
 
+    .discussion { padding-left: 1.25rem; max-width: 46rem; }
+    .discussion li { margin-bottom: 0.75rem; }
+    .discussion p { margin: 0.5rem 0 0; }
     .findings {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -210,14 +213,12 @@
       <div class="proj-hero-inner">
         <a class="back-link" href="../../../projects.html">&larr; All projects</a>
         <p class="eyebrow">Thermodynamics &middot; Refrigeration</p>
-        <h1>Drop-In Refrigerant Analysis: R-1234yf vs. R-134a</h1>
+        <h1>R-1234yf Refrigeration Cycle Analysis</h1>
         <div class="accent-bar"></div>
-        <p class="subtitle">A full state-by-state analysis of an automotive vapor-compression A/C cycle running the low-GWP refrigerant R-1234yf. I compared it against the legacy R-134a system and worked out which components would need to be redesigned.</p>
+        <p class="subtitle">State-by-state analysis of a vapor-compression refrigeration cycle using R-1234yf, with a comparison to R-134a.</p>
         <ul class="tags">
           <li>Vapor-compression cycle</li>
           <li>Property tables &amp; interpolation</li>
-          <li>First &amp; second law analysis</li>
-          <li>Refrigerant selection</li>
         </ul>
         <div class="stats">
           <div class="stat"><div class="value">3.285</div><div class="label">Cooling COP with R-1234yf (vs. 3.63)</div></div>
@@ -231,16 +232,14 @@
     <div class="proj-body">
 
       <section>
-        <h2>Problem Setup</h2>
+        <h2>Given</h2>
         <div class="accent-bar"></div>
-        <p>Automotive air conditioning has been moving away from R-134a, which has a global warming potential (GWP) of roughly 1,430, toward R-1234yf (GWP &lt; 1). The question I set out to answer was what that switch costs in cycle performance. I modeled the same 6.5&nbsp;kW cabin cooling load with each refrigerant and compared the results.</p>
         <ul class="given">
           <li><strong>Cooling load</strong>Q̇<sub>e</sub> = 6.5 kW</li>
           <li><strong>Evaporator</strong>T<sub>e</sub> = 5 °C (saturated vapor out)</li>
           <li><strong>Condenser</strong>T<sub>c</sub> = 50 °C (saturated liquid out)</li>
           <li><strong>Compressor</strong>Isentropic efficiency η<sub>c</sub> = 0.75</li>
-          <li><strong>Expansion valve</strong>Isenthalpic throttling</li>
-          <li><strong>Assumptions</strong>Steady flow, negligible ΔKE/ΔPE and line losses</li>
+          <li><strong>Expansion valve</strong>h<sub>4</sub> = h<sub>3</sub></li>
         </ul>
 
         <figure class="diagram">
@@ -282,35 +281,36 @@
               </g>
             </g>
           </svg>
-          <figcaption>Ideal-component vapor-compression cycle with a non-ideal compressor, labeled with the R-1234yf results.</figcaption>
+          <figcaption>Cycle states 1–4 with R-1234yf results.</figcaption>
         </figure>
       </section>
 
       <section>
         <h2>A. Operating Pressures</h2>
         <div class="accent-bar"></div>
-        <p>The evaporator and condenser pressures are the saturation pressures of R-1234yf at the two temperatures.</p>
-        <div class="eq">P<sub>1</sub> = P<sub>4</sub> = P<sub>sat</sub>(5 °C) = 3.73075 bar &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>2</sub> = P<sub>3</sub> = P<sub>sat</sub>(50 °C) = 13.023 bar</div>
+                <div class="eq">P<sub>1</sub> = P<sub>4</sub> = P<sub>sat</sub>(5 °C) = 3.73075 bar &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>2</sub> = P<sub>3</sub> = P<sub>sat</sub>(50 °C) = 13.023 bar</div>
         <div class="eq">r<sub>p</sub> = P<sub>2</sub> / P<sub>1</sub> = 13.023 / 3.73075 = 3.4907 &nbsp;&lt;&nbsp; r<sub>p,134a</sub> = 3.64</div>
-        <p>The pressure ratio is lower than with R-134a because R-1234yf has a higher evaporator pressure and a lower condenser pressure at the same temperatures.</p>
+        <p>Lower than that of R-134a because R-1234yf has higher evaporator pressure and lower condenser pressure.</p>
       </section>
 
       <section>
         <h2>B. Thermodynamic States</h2>
         <div class="accent-bar"></div>
 
-        <h3>States 1, 3, 4: saturation and throttling</h3>
-        <p>State 1 is saturated vapor at 5 °C and state 3 is saturated liquid at 50 °C, so both come straight from the saturation table. The expansion valve is isenthalpic, so h<sub>4</sub> = h<sub>3</sub>, and the quality follows from that:</p>
+        <h3>States 1, 3, 4</h3>
+        <div class="eq">h<sub>1</sub> = h<sub>g</sub>(5 °C) = 366.52 kJ/kg, &nbsp;s<sub>1</sub> = s<sub>g</sub>(5 °C) = 1.5987 kJ/kg·K, &nbsp;v<sub>1</sub> = v<sub>g</sub>(5 °C) = 0.048235 m³/kg</div>
+        <div class="eq">h<sub>3</sub> = h<sub>f</sub>(50 °C) = 269.85 kJ/kg, &nbsp;s<sub>3</sub> = s<sub>f</sub>(50 °C) = 1.2312 kJ/kg·K, &nbsp;v<sub>3</sub> = v<sub>f</sub>(50 °C) = 0.00101 m³/kg</div>
+        <div class="eq">h<sub>4</sub> = h<sub>3</sub> = 269.85 kJ/kg</div>
         <div class="eq">x<sub>4</sub> = (h<sub>4</sub> − h<sub>f</sub>) / h<sub>fg</sub> = (269.85 − 206.51) / 160.01 = 0.3959</div>
         <div class="eq">s<sub>4</sub> = s<sub>f</sub> + x<sub>4</sub>s<sub>fg</sub> = 1.0234 + 0.3959(0.5753) = 1.2511 kJ/kg·K</div>
 
-        <h3>State 2s: isentropic compression</h3>
-        <p>At 13.023 bar, s<sub>g</sub> = 1.6092 kJ/kg·K is greater than s<sub>2s</sub> = s<sub>1</sub> = 1.5987 kJ/kg·K. This means the isentropic outlet state falls just inside the saturation dome. That is a characteristic of R-1234yf, whose saturated vapor line is nearly vertical on a T-s diagram.</p>
+        <h3>State 2s</h3>
+        <div class="eq">P<sub>2s</sub> = 13.023 bar, &nbsp;s<sub>2s</sub> = s<sub>1</sub> = 1.5987 kJ/kg·K &nbsp;→&nbsp; T<sub>sat</sub> = 50 °C, &nbsp;s<sub>g</sub> = 1.6092 kJ/kg·K &gt; s<sub>2s</sub>, so 2s is in the two-phase saturation dome</div>
         <div class="eq">x<sub>2s</sub> = (1.5987 − 1.2312) / 0.378 = 0.9722 &nbsp;&nbsp;→&nbsp;&nbsp; h<sub>2s</sub> = 269.85 + 0.9722(122.13) = 388.59 kJ/kg</div>
 
-        <h3>State 2: actual compression</h3>
+        <h3>State 2</h3>
         <div class="eq">h<sub>2</sub> = h<sub>1</sub> + (h<sub>2s</sub> − h<sub>1</sub>) / η<sub>c</sub> = 366.52 + (388.59 − 366.52) / 0.75 = 395.94 kJ/kg &nbsp;&gt;&nbsp; h<sub>g</sub>(50 °C) = 391.98</div>
-        <p>The actual outlet is superheated vapor. Because 13.023 bar sits between two superheated table pressures, I found T<sub>2</sub> and s<sub>2</sub> by double interpolation: first along enthalpy at 13 bar and at 14 bar, then between the two pressures.</p>
+        <p>Double interpolate between P = 13 bar and P = 14 bar:</p>
         <div class="eq">T<sub>13 bar</sub> = 53.13 °C, &nbsp;T<sub>14 bar</sub> = 55.11 °C &nbsp;→&nbsp; T<sub>2</sub> = 53.18 °C &nbsp;&nbsp;|&nbsp;&nbsp; s<sub>13 bar</sub> = 1.6215, &nbsp;s<sub>14 bar</sub> = 1.6174 &nbsp;→&nbsp; s<sub>2</sub> = 1.6214 kJ/kg·K</div>
 
         <h3>R-1234yf state table</h3>
@@ -335,10 +335,10 @@
         <div class="accent-bar"></div>
         <div class="eq">q<sub>e</sub> = h<sub>1</sub> − h<sub>4</sub> = 366.52 − 269.85 = 96.67 kJ/kg</div>
         <div class="eq">ṁ = Q̇<sub>e</sub> / q<sub>e</sub> = 6.5 / 96.67 = 0.067 kg/s</div>
-        <div class="eq">Ẇ<sub>c</sub> = ṁ(h<sub>2</sub> − h<sub>1</sub>) = 0.067(395.94 − 366.52) = 1.978 kW</div>
-        <div class="eq">COP<sub>R</sub> = Q̇<sub>e</sub> / Ẇ<sub>c</sub> = 6.5 / 1.978 = 3.285</div>
-        <div class="eq">Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> = 6.5 + 1.978 = 8.478 kW</div>
-        <div class="eq">V̇<sub>1</sub> = ṁv<sub>1</sub> = 0.067(0.048235) = 0.003243 m³/s = 11.68 m³/h</div>
+        <div class="eq">Ẇ<sub>e</sub> = ṁ(h<sub>2</sub> − h<sub>1</sub>) = 0.067(395.94 − 366.52) = 1.978 kW</div>
+        <div class="eq">COP<sub>R</sub> = Q̇<sub>e</sub> / Ẇ<sub>e</sub> = 6.5 / 1.9784 = 3.285</div>
+        <div class="eq">Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>e</sub> = 6.5 + 1.978 = 8.478 kW</div>
+        <div class="eq">V̇<sub>1</sub> = ṁv<sub>1</sub> = 0.067(0.048235) = 0.005243 m³/s = 11.68 m³/h</div>
       </section>
 
       <section>
@@ -350,20 +350,19 @@
               <tr><th>Quantity</th><th>R-134a</th><th>R-1234yf</th><th>Abs. change</th><th>% change</th></tr>
             </thead>
             <tbody>
-              <tr><td>Evaporator pressure (bar)</td><td>3.626</td><td>3.73075</td><td>+0.10475</td><td class="up">+2.89%</td></tr>
-              <tr><td>Condenser pressure (bar)</td><td>13.189</td><td>13.023</td><td>−0.166</td><td class="down">−1.26%</td></tr>
-              <tr><td>Compressor pressure ratio</td><td>3.64</td><td>3.4907</td><td>−0.1493</td><td class="down">−4.03%</td></tr>
-              <tr><td>Refrigeration effect (kJ/kg)</td><td>129.2</td><td>96.67</td><td>−32.53</td><td class="up">−25.18%</td></tr>
-              <tr><td>Mass flow rate (kg/s)</td><td>0.05031</td><td>0.067</td><td>+0.01669</td><td class="up">+33.65%</td></tr>
-              <tr><td>Compressor discharge enthalpy (kJ/kg)*</td><td>286.22</td><td>395.94</td><td>—</td><td>—</td></tr>
-              <tr><td>Compressor power (kW)</td><td>1.79</td><td>1.978</td><td>+0.188</td><td class="up">+10.52%</td></tr>
-              <tr><td>Cooling COP<sub>R</sub></td><td>3.63</td><td>3.285</td><td>−0.345</td><td class="up">−9.49%</td></tr>
-              <tr><td>Condenser heat rejection (kW)</td><td>8.29</td><td>8.478</td><td>+0.188</td><td class="up">+2.27%</td></tr>
-              <tr><td>Compressor inlet volume flow (m³/h)</td><td>10.19</td><td>11.68</td><td>+1.49</td><td class="up">+14.6%</td></tr>
+              <tr><td>Evaporator pressure (bar)</td><td>3.626</td><td>3.73075</td><td>0.10475</td><td>+2.89%</td></tr>
+              <tr><td>Condenser pressure (bar)</td><td>13.189</td><td>13.023</td><td>−0.166</td><td>−1.26%</td></tr>
+              <tr><td>Compressor pressure ratio</td><td>3.64</td><td>3.4907</td><td>−0.1493</td><td>−4.03%</td></tr>
+              <tr><td>Refrigeration effect (kJ/kg)</td><td>129.2</td><td>96.67</td><td>−32.53</td><td>−25.18%</td></tr>
+              <tr><td>Mass flow rate (kg/s)</td><td>0.05031</td><td>0.067</td><td>0.01669</td><td>+33.65%</td></tr>
+              <tr><td>Compressor discharge enthalpy (kJ/kg)</td><td>286.22</td><td>395.94</td><td>109.72</td><td>—</td></tr>
+              <tr><td>Compressor power (kW)</td><td>1.79</td><td>1.978</td><td>0.188</td><td>+10.52%</td></tr>
+              <tr><td>Cooling COP<sub>R</sub></td><td>3.63</td><td>3.285</td><td>−0.345</td><td>−9.49%</td></tr>
+              <tr><td>Condenser heat rejection (kW)</td><td>8.29</td><td>8.478</td><td>0.188</td><td>+2.27%</td></tr>
+              <tr><td>Compressor inlet volume flow (m³/h)</td><td>10.19</td><td>11.68</td><td>1.49</td><td>+14.6%</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:0.85rem;color:var(--muted)">*The two refrigerants' property tables use different enthalpy reference states, so absolute enthalpies can't be compared directly. Only enthalpy <em>differences</em> are meaningful. Colored values mark the direction of each change: red is unfavorable for the system and green is favorable.</p>
 
         <h3>Percent change from switching to R-1234yf</h3>
         <div class="bars" aria-label="Percent change bar chart">
@@ -381,55 +380,27 @@
       </section>
 
       <section>
-        <h2>Findings &amp; Engineering Implications</h2>
+        <h2>Discussion</h2>
         <div class="accent-bar"></div>
-        <div class="findings">
-          <article class="project-card">
-            <h3>Mass flow rises 33.65%</h3>
-            <p>R-1234yf has a smaller latent heat of vaporization, so each kilogram absorbs about 25% less heat in the evaporator. To deliver the same 6.5 kW, much more refrigerant has to circulate.</p>
-          </article>
-          <article class="project-card">
-            <h3>Volume flow rises 14.6%</h3>
-            <p>R-1234yf vapor is denser at 5 °C, which partly offsets the higher mass flow, but the mass flow increase still dominates. The ratio V̇<sub>yf</sub>/V̇<sub>134a</sub> = 0.003243/0.00283 = 1.146.</p>
-          </article>
-          <article class="project-card">
-            <h3>Compressor power rises 10.52%</h3>
-            <p>The higher mass flow outweighs the slightly lower specific compression work from the smaller pressure ratio, so shaft power goes up.</p>
-          </article>
-          <article class="project-card">
-            <h3>COP drops 9.49%</h3>
-            <p>The same cooling now takes more shaft power. That means a heavier load on the engine or e-motor for the same cabin comfort.</p>
-          </article>
-          <article class="project-card">
-            <h3>Condenser duty rises 2.27%</h3>
-            <p>The extra ~0.19 kW of compressor work has to be rejected to ambient air, so the condenser needs slightly more capacity.</p>
-          </article>
-          <article class="project-card">
-            <h3>Pressures shift in a favorable direction</h3>
-            <p>Evaporator pressure rises by 0.10475 bar and condenser pressure falls by 0.166 bar. The lower pressure ratio somewhat eases mechanical stress on the compressor.</p>
-          </article>
-        </div>
-
-        <h3>Why R-1234yf can't be a simple drop-in</h3>
-        <p><strong>Compressor redesign.</strong> R-1234yf needs a larger volumetric flow rate at the suction port. If the original R-134a compressor were kept, it would starve the evaporator and reduce cabin cooling capacity. The system needs a larger-displacement compressor and a stronger drive clutch or motor to handle the 10.5% increase in power.</p>
-        <p><strong>Expansion valve resizing.</strong> The valve has to meter 33.65% more mass flow across a smaller pressure drop. Mass flow through an orifice scales with flow area, so the valve needs a larger flow area to avoid restricting refrigerant and starving the evaporator.</p>
-      </section>
-
-      <section>
-        <h2>What I Learned</h2>
-        <div class="accent-bar"></div>
-        <ul class="highlights">
-          <li>How to build a complete state table for a real refrigerant, including double interpolation in the superheated region when the pressure falls between table entries.</li>
-          <li>Why the shape of a refrigerant's saturation dome matters: R-1234yf's near-vertical vapor line puts the isentropic compressor outlet inside the dome.</li>
-          <li>Turning thermodynamic deltas into hardware decisions. A drop in refrigeration effect becomes concrete requirements for compressor displacement, drive power, and valve sizing.</li>
-          <li>The engineering trade-off behind environmental regulation: cutting GWP by more than 99% costs about 10% in cycle efficiency, and the hardware has to be redesigned to make up for it.</li>
-        </ul>
+        <ol class="discussion">
+          <li><strong>Mass flow rate:</strong> increase by 33.65% because R-1234yf has smaller latent heat of vaporization/refrigerating effect per unit mass.</li>
+          <li><strong>Compressor inlet volume flow:</strong> increase by 14.6%, because mass flow rate increase overpowers R-1234yf's greater density at 5 °C.</li>
+          <li><strong>Displacement:</strong> V<sub>d,yf</sub> / V<sub>d,a</sub> = V̇<sub>1,yf</sub> / V̇<sub>1,a</sub> = 0.003243 / 0.00283 = 1.146 &rArr; increase by 14.6%.</li>
+          <li><strong>Compressor power:</strong> increase by 10.52%, because mass flow rate increase required for 6.5 kW of cooling.</li>
+          <li><strong>COP:</strong> decrease by 9.49%, because 6.5 kW cooling requires 10.52% more shaft power input.</li>
+          <li><strong>Condenser heat rejection:</strong> increase by 2.27%, because additional 0.19 kW of compressor power input should be rejected to ambient air in condenser.</li>
+          <li><strong>Pressures:</strong> evaporator pressure increases by 0.10475 bar, condenser pressure decreases by 0.166 bar.</li>
+          <li><strong>Component redesign:</strong>
+            <p><strong>Compressor redesign:</strong> R-1234yf needs a larger volumetric flow rate at suction port; using R-134a would deprive the evaporator &amp; reduce cabin cooling capacity, so larger-displacement compressor &amp; better drive clutch/motor is needed.</p>
+            <p><strong>Expansion valve:</strong> valve needs to meter 33.65% higher mass flow rate with smaller pressure drop; mass flow scales with flow area, so larger flow area is needed so valve doesn't restrict refrigerant flow &amp; deprive the evaporator.</p>
+          </li>
+        </ol>
       </section>
 
       <section>
         <h2>Original Hand Calculations</h2>
         <div class="accent-bar"></div>
-        <p>My complete handwritten solution for parts A–D.</p>
+        
         <figure class="scan">
           <a href="handwritten-analysis.jpg" target="_blank" rel="noopener">
             <img src="handwritten-analysis.jpg" alt="Handwritten thermodynamic analysis of the R-1234yf refrigeration cycle, parts A through D" loading="lazy" />
